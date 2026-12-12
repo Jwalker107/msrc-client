@@ -146,14 +146,78 @@ and [CSAF 2.0](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html).
    smoke test with the examples in this README.
 6. Bump `version` in `pyproject.toml`, `src/msrc_client/__init__.py` and `SKILL.md`.
 
-## Use as a submodule / skill
+## Installing the skill for an AI agent
+
+The CLI works from any checkout. For an agent to *discover* the skill, its `SKILL.md`
+has to be somewhere the agent looks. There are two ways; use either or both.
+
+### Option A: project-level, via `AGENTS.md` (or `CLAUDE.md`)
+
+Add the repository to the project and point the project instructions at it. Agents that
+read `AGENTS.md` (Claude Code, Codex, Cursor and others) will then load `SKILL.md` when a
+task matches its description.
 
 ```bash
+# inside the parent repository
 git submodule add <this repository url> skills/msrc-client
+git submodule update --init skills/msrc-client
 ```
 
-Reference it from the parent repository's `AGENTS.md` so agents load `SKILL.md`; the
-tool itself needs only `python skills/msrc-client/msrc.py`.
+Then add a row to the Skills table in the parent `AGENTS.md`:
+
+```markdown
+| Skill | Path | Use it when |
+| --- | --- | --- |
+| msrc-client | `skills/msrc-client` | The request mentions MSRC, Patch Tuesday, a Microsoft CVE or KB number, the Security Update Guide, CVRF/CSAF documents, which products a vulnerability affects, which KB fixes a CVE, supersedence or fixed builds, the Microsoft Update Catalog, or the download URL, size, SHA1/SHA256 and silent install command for a Microsoft update. Run `python skills/msrc-client/msrc.py <command>`; every fact must come from a command output. Pair with bigfix-skill to turn the result into a Fixlet. |
+```
+
+If the parent repository has a `CLAUDE.md` that only contains `@AGENTS.md`, nothing else
+is needed. Commit the submodule pointer and the `AGENTS.md` change together.
+
+### Option B: user-level, via `~/.agents/skills` and `~/.claude/skills`
+
+Personal skills are available in every project when they sit under the user's skills
+directories. The convention used here is to keep one copy in `~/.agents/skills/<name>`
+and expose it to Claude Code through a per-skill link in `~/.claude/skills/<name>`.
+
+Windows (PowerShell; junctions need no elevation):
+
+```powershell
+# 1. put the skill in ~/.agents/skills (clone, or junction to an existing checkout)
+git clone <this repository url> "$HOME\.agents\skills\msrc-client"
+#    or, to track a checkout inside another repository instead of cloning twice:
+# New-Item -ItemType Junction -Path "$HOME\.agents\skills\msrc-client" -Target "C:\path\to\repo\skills\msrc-client"
+
+# 2. expose it to Claude Code
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\msrc-client" -Target "$HOME\.agents\skills\msrc-client"
+
+# verify
+Get-Item "$HOME\.claude\skills\msrc-client" | Select-Object LinkType, Target
+Get-Content "$HOME\.claude\skills\msrc-client\SKILL.md" -TotalCount 2
+```
+
+macOS / Linux:
+
+```bash
+git clone <this repository url> ~/.agents/skills/msrc-client
+mkdir -p ~/.claude/skills
+ln -s ~/.agents/skills/msrc-client ~/.claude/skills/msrc-client
+```
+
+Notes:
+
+- Keep the directory name equal to the `name:` in `SKILL.md` (`msrc-client`) so the
+  skill the agent lists matches the folder; a differently named link still works but is
+  confusing.
+- Restart the agent session after adding a link; skills are enumerated at start-up.
+- A junction or symlink keeps one copy; `git pull` in `~/.agents/skills/msrc-client`
+  (or in the checkout it points to) updates both locations. A plain copy must be
+  recopied after each change.
+- Remove with `Remove-Item "$HOME\.claude\skills\msrc-client"` (removes the junction
+  only, not the target) or `rm ~/.claude/skills/msrc-client`.
+
+Either way, the tool itself needs only `python <path>/msrc.py`; no install step is
+required for the agent to run it.
 
 ## Known gaps and assumptions
 
