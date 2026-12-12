@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msrc-client"
+version = "0.1.0"
+description = "Standalone client and agent skill for the Microsoft Security Response Center CVRF/CSAF APIs and the Microsoft Update Catalog"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["msrc", "cvrf", "csaf", "security-updates", "update-catalog", "bigfix"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+]
+# Runtime: standard library only. Keep it that way so the skill runs anywhere a
+# Python 3.10+ interpreter exists, without a virtual environment.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+msrc = "msrc_client.cli:main"
+
+[project.urls]
+"MSRC CVRF API (Swagger UI)" = "https://api.msrc.microsoft.com/cvrf/v3.0/swagger/index.html"
+"MSRC CVRF API (swagger.json)" = "https://api.msrc.microsoft.com/cvrf/v3.0/swagger/v3/swagger.json"
+"Microsoft Security Update Guide" = "https://msrc.microsoft.com/update-guide"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

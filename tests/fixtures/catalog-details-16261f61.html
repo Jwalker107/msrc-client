@@ -1,0 +1,755 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" html lang="en">
+<head id="Head1"><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=7" /><link rel="stylesheet" type="text/css" href="Style/catalog.css" /><title>
+	Microsoft Update Catalog
+</title><script type="text/javascript">
+	function supressError(message, url, line)
+	{
+	  var re = /^function\s*([^(]*)\s*\(([^)]*)\)/;
+	  var matches = null;
+	  if (arguments.caller != null) {
+	    matches = re.exec(arguments.caller.callee);
+	  }
+	  var argArray = new Array();
+	  var fName = 'unknown';
+	  if(matches)
+	  {
+	    if(matches[1] && matches[1].toString().length > 0)
+	       fName = matches[1].toString();
+	    if(matches[2] && matches[2].toString().length > 0)
+	    {
+	       var cleanMatches = new String(matches[2]).replace(/\s*/g,'');
+	       argArray = cleanMatches.split(',');
+	    }
+	  }
+	  var args = (argArray.length>0)?'':'none';
+	  for(var i=0; i<argArray.length; i++)
+	  {
+	    args += ((args=='')?'':', ') + argArray[i] + '(' + typeof(arguments.caller[i]) + '):';
+	    args += arguments.caller[i];
+	  }
+	  if(typeof(logger) != typeof(undefined) && logger != null)
+	    logger.log(logger.logLevelFatal, 'JavaScript Error: MESSAGE='+ message + '. URL=' + url + '. LINE='+ line + '. FUNCTION_NAME=' + fName +'. ARGUMENTS=' + args);
+	  else if(typeof(console) != typeof(undefined) && console != null)
+	    console.log('JavaScript Error: MESSAGE='+ message + '. URL=' + url + '. LINE='+ line + '. FUNCTION_NAME=' + fName +'. ARGUMENTS=' + args);
+	  var location = window.location.href.toLowerCase();
+	  if(location.indexOf('ErrorInline.aspx'.toLowerCase()) == -1)
+	    window.location.href = 'ErrorInline.aspx'  + '?id=' + Microsoft.UpdateServices.Catalog.Constants.ErrorScriptError;
+	  return true;
+	}
+	window.onerror = supressError;
+</script></head>
+<body class="mainBody" id="ltr">
+    <form method="post" action="./ScopedViewInline.aspx?updateid=16261f61-fa2d-46a4-bc56-7452f02715f5" id="scopedViewInline">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['scopedViewInline'];
+if (!theForm) {
+    theForm = document.scopedViewInline;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZOKU8ZLNVkMeJdEYoJ2uTDiDLjKeNG-Ql63nwyKQrMYKzAgXedfr42oZnIj6LJn3Mg2&amp;t=639324153557075775" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yJWtmmORRhYBmZ0NGff0VgQWFkfL4t-T-0OYmthpyMnM1HQU5Cb6HfdhjK0GcXyfTcOFF7amV64TLF4l_0sAp99FHyd20nu_X-3sE0O7oG8JEuMHmG7q4YmqJ6VVeBUF30k3lssBDL6h2BlEnVPXC4g1&amp;t=1aa034c7" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=Jw6tUGWnA15YEa3ai3FadA-rmfHWYmXwfakPz6SbNqRKeHz71DJh87dQprnySYg185TwGXNtKa7rhfzQFA0qy_4yF_3OXDUw_kJWvBfKLV3uHDfjmL5tDxocyXFMrR7zxTv3UJouQBAXN9ykuxbo2e-pkjX0vmh3s4BW-V0pqdc1&amp;t=1aa034c7" type="text/javascript"></script>
+<script src="SiteConstants.aspx?7" type="text/javascript"></script>
+<script src="Script/CommonTypes.js?7" type="text/javascript"></script>
+<script src="Script/DownloadBasket.js?7" type="text/javascript"></script>
+<script src="Script/MasterComponents.js?7" type="text/javascript"></script>
+<script src="Script/ScopedView.js?7" type="text/javascript"></script>
+<script src="Script/HelperMethods.js?7" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="015E8938" />
+</div>
+        <script type="text/javascript" language="javascript">
+        function pageLoad()
+        {           
+            pageLoadHelper("true");
+        }
+        </script>
+
+        <div class="inlinePadding">
+            <div id="scopedViewHeaderTitleBox" class="dialogHeader" role="banner">
+                <span id="scopedViewHeaderTitleResource">Update Details</span>
+            </div>
+            
+ <div id="contentSection" role="contentinfo">
+       <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ScopedViewHandler$scriptManager', 'scopedViewInline', [], [], [], 90, '');
+//]]>
+</script>
+
+    
+    <script type="text/javascript" language="javascript">
+        var scopedViewComponent;
+        var binarySize = new Array();
+
+        ///<summary>
+        ///     This function is called automatically by ASP.NET AJAX framework when the page finishes loading
+        ///</summary>
+        function pageLoadHelper(details)
+        {           
+           var downloadButton = $get('downloadButton'); 
+           var uId = '16261f61-fa2d-46a4-bc56-7452f02715f5';
+           var addToBasketLabel = 'Add to Basket';
+           var removeFromBasketLabel = 'Remove from Basket';
+           var sizeContainer = $get('ScopedViewHandler$size'.replace(/\$/g, '_'));
+           var updateBasketLabel = 'Update Basket';           
+           if(details != "true")
+           {
+                // Get the MasterPageContext object
+                var masterPageContext = createMasterPageComponents(true);
+                if(masterPageContext == null)
+                {
+                    return;
+                }
+                
+                if(typeof(downloadButton) != typeof(Microsoft.UpdateServices.Catalog.Constants.UndefinedValue)
+                    && downloadButton != null)
+                {
+                    downloadButton.value = 'Download Now';
+                    $addHandler(downloadButton, "click", function () { 
+                        //pass in the updateid, size and languages info as language info is needed to know what binaries to downlaod and 
+                        //language info and size info is needed to add the update back to basket if the update is failed or cancled in download process
+                        var updateIDLang = uId 
+                        //if all the check box is present then the language selection is present
+                        var allCheckbox = $get('allLan')    
+                        if(typeof(allCheckbox) != typeof(Microsoft.UpdateServices.Catalog.Constants.UndefinedValue) && allCheckbox != null)
+                        {
+                            updateIDLang += Microsoft.UpdateServices.Catalog.Constants.UpdateInfoSeparator+  scopedViewComponent.getTotalSize() +  scopedViewComponent.getLangSelected(); 
+                        }
+                        //serialize the update selection so on the server this can be de-serialized uing Jason
+                        var serializedUpdateInfo = Sys.Serialization.JavaScriptSerializer.serialize([new Microsoft.UpdateServices.Catalog.Update(updateIDLang)]);
+                        masterPageContext.get_basketForm().updateIDs.value = serializedUpdateInfo;
+                            
+                        var qs = new Microsoft.UpdateServices.Catalog.QueryString(window.location.search);
+                        var downloadDialog = window.open(Microsoft.UpdateServices.Catalog.Constants.PageDownloadDialog + qs.appendErrorsQS("?scopedview=true"),
+                                                Microsoft.UpdateServices.Catalog.Constants.EmptyString,
+                                                'height=460,width=640,status=no,toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=1 ');
+                        if(downloadDialog == null)
+                        {
+                            popupInfo.style.display = "block";
+                        }
+                    });
+                    downloadButton.style.display = "inline";           
+                }
+           }
+           //get all the language elements and attach event to them and build an array to pass to js
+            var inputElments = languageBox.getElementsByTagName("input");
+            var languageCheckboxes = new Array();            
+            for(i=0; i<inputElments.length; i++ )
+            {
+                if(inputElments[i].type == "checkbox" && inputElments[i].id != "allLan")
+                { 
+                    languageCheckboxes.push(inputElments[i]);              
+                    attachEventToCheckbox(inputElments[i]); 
+                }
+            }
+            //add event handler to all language checkbox  
+            var allCheckbox = $get('allLan')
+            if (typeof(allCheckbox) != typeof(Microsoft.UpdateServices.Catalog.Constants.UndefinedValue) && allCheckbox != null) {
+                $addHandler(allCheckbox, "click", function () { scopedViewComponent.allLanguageSelected(); }); 
+            }
+
+            scopedViewComponent = new Microsoft.UpdateServices.Catalog.UI.ScopedView(
+                                            $get('contentSection'), 
+                                            uId, 
+                                            addToBasketLabel, 
+                                            removeFromBasketLabel,
+                                            $get('overView'),
+                                            $get('overviewBox'),
+                                            $get('packageDetails'),
+                                            $get('packageBox'),
+                                            $get('installDetails'),
+                                            $get('installBox'),
+                                            $get('languageSelection'),
+                                            $get('languageBox'),
+                                            languageCheckboxes,
+                                            "",
+                                            sizeContainer,
+                                            updateBasketLabel,
+                                            allCheckbox,
+                                            downloadButton,
+                                            binarySize //array of binary size per locale
+                                            );       
+
+            $addHandler($get('overView'), 'keydown', TextBox_OnKeyDownOverview);
+            $addHandler($get('languageSelection'), 'keydown', TextBox_OnKeyDownLanguage);
+            $addHandler($get('packageDetails'), 'keydown', TextBox_OnKeyDownPackage);
+            $addHandler($get('installDetails'), 'keydown', TextBox_OnKeyDownDetails);
+
+            $get('overView').setAttribute("aria-selected", "true");
+            $get('languageSelection').setAttribute("aria-selected", "false");
+            $get('installDetails').setAttribute("aria-selected", "false");
+            $get('packageDetails').setAttribute("aria-selected", "false");
+
+            $addHandler(overView, "click", function () { scopedViewComponent.switchTab(1); });
+            $addHandler(packageDetails, "click", function () { scopedViewComponent.switchTab(2); });
+            $addHandler(installDetails, "click", function () { scopedViewComponent.switchTab(3); });
+            $addHandler(languageSelection, "click", function () { scopedViewComponent.switchTab(4); });
+            $addHandler(window, "focus", function () { 
+                if (typeof(scopedViewComponent) != typeof(Microsoft.UpdateServices.Catalog.Constants.UndefinedValue)) {
+                    scopedViewComponent.updateLabels("true");
+                }
+            });
+        }
+        
+        function attachEventToCheckbox(languageCheckbox) {
+            $addHandler(languageCheckbox, "click", function () { scopedViewComponent.manageBasketButton(); });
+        }
+
+
+        function TextBox_OnKeyDownOverview(e)
+        {
+            if (e.keyCode == 39)
+            {
+                $get('languageSelection').focus();
+            }
+        }
+
+        function TextBox_OnKeyDownLanguage(e)
+        {
+            if (e.keyCode == 39)
+            {
+                $get('packageDetails').focus();
+            }
+
+            if (e.keyCode == 37)
+            {
+                $get('overView').focus();
+
+            }
+        }
+
+        function TextBox_OnKeyDownPackage(e)
+        {
+            if (e.keyCode == 39)
+            {
+                $get('installDetails').focus();
+            }
+
+            if (e.keyCode == 37)
+            {
+                $get('languageSelection').focus();
+            }
+        }
+
+        function TextBox_OnKeyDownDetails(e)
+        {
+            if (e.keyCode == 37)
+            {
+                $get('packageDetails').focus();
+            }
+        }
+
+        function copyUpdateidToClipboard() {
+            copyTextToClipboard("16261f61-fa2d-46a4-bc56-7452f02715f5");
+        }
+
+        
+
+    </script>
+    <div class="textBottomSpacer labelTitle" id="titleDiv">
+        <span id="ScopedViewHandler_titleText">2025-11 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5068861) (26100.7171)</span>
+    </div>
+    <div id="dateDiv" class="textBottomSpacer">
+        <span id="ScopedViewHandler_labelLastModified_Separator" class="labelTitle">Last Modified:</span>
+        <span id="ScopedViewHandler_date">11/11/2025</span>
+    </div>
+    <div id="sizeDiv" class="textBottomSpacer">
+        <span class="labelTitle">Size:</span>
+        <span id="ScopedViewHandler_size">3912.1 MB</span>
+    </div>
+    <div id="updateIdDiv" class="textBottomSpacer">
+        <span class="labelTitle">UpdateID:</span>
+        <span id="ScopedViewHandler_UpdateID">16261f61-fa2d-46a4-bc56-7452f02715f5</span>
+        <input id="downloadSettingsUpdateidButton" class="flatBlueButtonDownloadFittext focus-only" type="button" value="Copy" onclick="copyUpdateidToClipboard()">
+        <div id="liveRegion" aria-live="polite" aria-atomic="true" style="position: absolute; left: -9999px;"></div>
+    </div>
+    <div id="buttonsDiv">
+        <input id="downloadButton" class="flatBlueButton buttonPadding" type="button" style="display: none;" />
+    </div>
+</div>
+<div id="popupInfo" class="poupInfoDiv">
+    <table cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td valign="top">
+                <img src="Images/decor_BigInformation.gif" />
+            </td>
+            <td class="poupInfoText">
+                <span id="ScopedViewHandler_textPopupBlocked">If you have a pop-up blocker enabled, the Download window might not open. To open the Download window, configure your pop-blocker to allow pop-ups for this Web site.</span>
+            </td>
+        </tr>
+    </table>
+</div>
+<div id="tabSection" role="tablist">
+    <div class="textLeftPadding textTopPadding">
+        <span id="ScopedViewHandler_labelDetails_Separator">Details:</span>
+    </div>
+    <div id="tabContainer">
+        <a href="#Overview" id="overView" aria-selected="false" role="tab" class="tab tabActive" tabindex="1" ><span id="ScopedViewHandler_labelOverview">Overview</span></a>
+        <a href="#LanguageSelection"  id="languageSelection"  aria-selected="false" role="tab" class="tab tabInactive" tabindex="11"><span id="ScopedViewHandler_labelLangSelection">Language Selection</span></a>
+        <a href="#PackageDetails"  id="packageDetails"  aria-selected="false" role="tab" class="tab tabInactive" tabindex="21"><span id="ScopedViewHandler_labelPkgDetails">Package Details</span></a>
+        <a href="#InstallDetails"  id="installDetails"   aria-selected="false" role="tab" class="tab tabInactive" tabindex="31"><span id="ScopedViewHandler_labelInstallDetails">Install Resources</span></a>        
+    </div>
+</div>
+<div id="tabBody" role="main">
+    <div id="overviewBox">
+        <div id="overviewContentBody" class="tabBodyContentBox">
+            <table cellpadding="0" cellspacing="0" border="0" width="95%">
+                <tr>
+                    <td id="overviewLeftBox">
+                        <div id="descDiv" class="textDoubleSpacer">
+                            <span id="ScopedViewHandler_labelDescription_Separator" class="labelTitle">Description:</span>
+                            <span id="ScopedViewHandler_desc">Install this update to resolve issues in Windows. For a complete listing of the issues that are included in this update, see the associated Microsoft Knowledge Base article for more information. After you install this item, you may have to restart your computer.</span>
+                        </div>
+                        
+                        <div id="archDiv">
+                            <span id="ScopedViewHandler_labelArchitecture_Separator" class="labelTitle">Architecture:</span>
+                            n/a
+                        </div>
+                        <div id="classificationDiv">
+                            <span id="ScopedViewHandler_labelClassification_Separator" class="labelTitle">Classification:</span>
+                            
+                                    Security Updates
+                                
+                        </div>                        
+                        <div id="productsDiv">
+                            <span id="ScopedViewHandler_labelSupportedProducts_Separator" class="labelTitle">Supported products:</span>
+                            
+                                    Windows 11
+                                
+                        </div>
+                        <div id="languagesDiv">
+                            <span id="ScopedViewHandler_labelSupportedLanguages_Separator" class="labelTitle">Supported languages:</span>
+                            
+                                    all
+                                
+                        </div>
+                    </td>
+                    <td id="overviewRightBox">
+                        <div id="ScopedViewHandler_SoftwareInfo">
+                            <div id="securityBullitenDiv">
+                                <span id="ScopedViewHandler_labelSecurityBulliten_Separator" class="labelTitle">MSRC Number:</span>
+                                
+                                        n/a
+                                    
+                            </div>
+                            <div id="msrcSeverityDiv">
+                                <span id="ScopedViewHandler_labelMSRCSeverity_Separator" class="labelTitle">MSRC severity:</span>
+                                <span id="ScopedViewHandler_msrcSeverity">Critical</span>
+                            </div>
+                            <div id="kbDiv" class="textDoubleSpacer">
+                                <span id="ScopedViewHandler_labelKBArticle_Separator" class="labelTitle">KB article numbers:</span>
+                                
+                                        5068861
+                                    
+                            </div>
+                        </div>
+                        
+                        <div id="moreInfoDiv" class="textDoubleSpacer">
+                            <span id="ScopedViewHandler_labelMoreInfo_Separator" class="labelTitle">More information:</span>
+                            
+                                    <div>
+                                        <a target="catalogNew" tabindex="2" href="https://support.microsoft.com/help/5068861" class ="contentTextItemSpacerNoBreakLink">
+                                            https://support.microsoft.com/help/5068861
+                                        </a>
+                                    </div>
+                                
+                        </div>
+                        <div id="suportUrlDiv" class="textDoubleSpacer">
+                            <span id="ScopedViewHandler_labelSupportUrl_Separator" class="labelTitle">Support Url:</span>
+                            
+                                    <div>
+                                        <a target="catalogNew" tabindex="3" href="https://support.microsoft.com/help/5068861" class = "contentTextItemSpacerNoBreakLink">
+                                            https://support.microsoft.com/help/5068861
+                                        </a>
+                                    </div>
+                                
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div id="packageBox" style="display: none">
+        <div id="ScopedViewHandler_softwarePackage">           
+            <div class="tabBodyContentBox tabBodyContentBox">
+                <span id="ScopedViewHandler_labelSupersedingUpdates_Separator" class="labelTitle">This update has been replaced by the following updates:</span>
+                    
+                <div id="supersededbyInfo">
+                    
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=0e809224-1179-4276-8769-afb7cdad3eb3'>2026-08 Cumulative Update Preview for Windows 11, version 24H2 for x64-based Systems (KB5120998) (26100.9278)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=10b42b94-4b75-4bd4-aae1-326cd74ddcd0'>2026-03 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5086672) (26100.8117)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=21f05e97-4133-4f14-bfd3-38ba3aeb9759'>2026-12 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5143579) (26100.10251)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=06b76d9b-402d-4b14-bb0e-ac7536c0b6ba'>2026-02 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5077181) (26100.7840)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=456629a7-57c2-41c7-a1f3-4e24b3851ebf'>2025-11 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5070311) (26100.7309)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=47747e3d-b75a-4e7f-a851-3e5f22e17f7e'>2026-04 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5083631) (26100.8328)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=4b9b2937-49de-4b47-9842-356d9aa1ee50'>2026-12 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5143899) (26100.10253)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=6523f702-594e-4013-bc9b-0764bddd9dd1'>2026-09 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5129195) (26100.9457)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=6a82df81-51b3-4ef8-9a99-fc3e85538aca'>2026-01 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5074105) (26100.7705)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=74c3777f-b3db-48a6-a9a7-7000dc3e8385'>2026-05 Cumulative Update Preview for Windows 11, version 24H2 for x64-based Systems (KB5089573) (26100.8524)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=7fbb596d-bbc8-49e3-a0ed-ac185cf55ddb'>2026-02 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5077241) (26100.7922)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=84d8dd32-6250-435c-8884-133c1daa4464'>2026-08 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5121003) (26100.9168)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=8377488b-dce7-4611-ad7b-fcd71c3e416b'>2026-09 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5124008) (26100.9445)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=8509b513-5741-482b-938e-d1fe2ffdd126'>2026-06 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5094126) (26100.8655)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=8d5353b2-7db6-451a-a42c-2dc9c486372d'>2026-10 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5127648) (26100.9711)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=bb5d2682-465b-47ff-8dfe-26c6b199e5b9'>2026-07 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5101650) (26100.8875)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=bd55cfbb-79df-4dfc-a8f7-2a25c74bf703'>2026-01 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5074109) (26100.7623)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=c18cd4f3-91d0-4d24-9499-1cec53379643'>2026-07 Cumulative Update Preview for Windows 11, version 24H2 for x64-based Systems (KB5101684) (26100.8973)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=c1c2a099-be0e-411d-a390-1a35d61348e3'>2026-03 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5079391) (26100.8116)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=c671b1df-825e-4bf9-9da3-ce9141290899'>2026-09 Cumulative Update Preview for Windows 11, version 24H2 for x64-based Systems (KB5124010) (26100.9550)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=c51d5da7-a3cf-4ec0-9568-341786e5f03d'>2026-03 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5079473) (26100.8037)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=d11883f1-a0c9-4afc-b1bb-2f3d5bf28a7f'>2026-01 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5077744) (26100.7627)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=c969c652-75b3-4ea9-a314-c69ebb26483d'>2026-01 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5078127) (26100.7628)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=d27a231f-e9e9-435a-bf22-c9d3d94bef29'>2026-12 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5135566) (26100.10248)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=dc5119c9-8d2c-4b77-9270-1e3b7fdd91bb'>2026-06 Cumulative Update Preview for Windows 11, version 24H2 for x64-based Systems (KB5095093) (26100.8737)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=d8619910-6bb9-4563-9797-9f753c736522'>2026-11 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5132061) (26100.9974)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=dcb2f021-bbd9-4019-8bc3-c191984da63f'>2026-03 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5085516) (26100.8039)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=ee3d478c-76c1-47ed-9749-c2e814f16001'>2025-12 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5072033) (26100.7462)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=f5ee3797-8092-4dfc-8808-d7606e82a902'>2026-07 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5121767) (26100.8894)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=f5c01ac0-c31e-4aa5-8d39-85b0384ac9ab'>2026-10 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5134133) (26100.9725)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=f6ade771-7765-44e1-88b7-1e763b1df388'>2026-04 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5083769) (26100.8246)</a>
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                <a href='ScopedViewInline.aspx?updateid=f78c423b-fd73-4270-b57d-30c74cb4c7c7'>2026-05 Cumulative Update for Windows 11, version 24H2 for x64-based Systems (KB5089549) (26100.8457)</a>
+                            </div>
+                        
+                </div>
+                <span id="ScopedViewHandler_labelSupersededUpdates_Separator" class="labelTitle">This update replaces the following updates:</span>
+                <div id="supersedesInfo">
+                    
+                            <div style="padding-bottom: 0.3em;">
+                                2024-09 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5043080)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-07 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5040529)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-08 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5041865)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-06 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5039304)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-09 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5043178)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-06 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5039239)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-07 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5040435)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-10 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5044284)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-11 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5046740)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-11 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5046617)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-12 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5048667)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-10 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5044384)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-02 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5052093)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-03 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5053656)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-01 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5050094)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-02 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5051987)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-01 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5050009)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-03 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5053598)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-04 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5055523)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-05 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5061977)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-05 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5058411)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-04 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5059087)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-04 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5055627)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-05 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5058499)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-06 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5060842)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-07 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5062553)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-07 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5064489)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-06 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5063060)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-08 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5063878) (26100.4946)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-08 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5064081) (26100.5074)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-06 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5060829)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-07 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5062660) (26100.4770)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-09 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5065789) (26100.6725)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-09 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5068221) (26100.6588)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-10 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5066835) (26100.6899)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-09 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5065426) (26100.6584)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-10 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5067036) (26100.7019)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2025-10 Cumulative Update Preview for Windows 11 Version 24H2 for x64-based Systems (KB5070773) (26100.6901)
+                            </div>
+                        
+                            <div style="padding-bottom: 0.3em;">
+                                2024-08 Cumulative Update for Windows 11 Version 24H2 for x64-based Systems (KB5041571)
+                            </div>
+                        
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div id="languageBox" style="display: none">
+        <div id="ScopedViewHandler_Div2">
+            <div id ="languageContentBody" class="tabBodyContentBox boxTitleContainer">
+                
+                <span id="ScopedViewHandler_OneLanguage" style="display:block;">There are no additional languages to select</span>
+            </div>
+        </div>
+    </div>
+    <div id="installBox" style="display: none">       
+        <div class="tabBodyContentBox" TABINDEX="1">
+            <div id="rebootBehaviorDiv">
+                <span id="ScopedViewHandler_labelRebooBehavior_Separator" class="labelTitle">Restart behavior:</span>
+                <span id="ScopedViewHandler_rebootBehavior">Can request restart</span>
+            </div>
+            <div id="userInputDiv">
+                <span id="ScopedViewHandler_labelRequiresInput_Separator" class="labelTitle">May request user input:</span>
+                <span id="ScopedViewHandler_userInput">No</span>
+            </div>
+            <div id="installationImpactDiv">
+                <span id="ScopedViewHandler_labelInstallationImpact_Separator" class="labelTitle">Must be installed exclusively:</span>
+                <span id="ScopedViewHandler_installationImpact"></span>
+            </div>
+            <div id="connectivityDiv">
+                <span id="ScopedViewHandler_labelInstallRequiresConnectivity_Separator" class="labelTitle">Requires network connectivity:</span>
+                <span id="ScopedViewHandler_connectivity">No</span>
+            </div>            
+            <div id="uninstallNotesDiv">                
+                <span id="ScopedViewHandler_labelUninstallNotes_Separator" class="labelTitle">Uninstall Notes:</span>
+                
+                        <div>
+                            n/a
+                        </div>
+                    
+            </div>
+             <div id="uninstallStepsDiv">                
+                <span id="ScopedViewHandler_labelUninstallSteps_Separator" class="labelTitle">Uninstall Steps:</span>
+                
+                        <div>
+                            n/a
+                        </div>
+                    
+            </div>
+        </div>
+    </div>
+</div>
+<span id="addToBasketButtonText" class="notVisible">
+    Add to Basket
+</span><span id="removeFromBasketButtonText" class="notVisible">
+    Remove from Basket
+ </span><span id="updateBasketButtonText" class="notVisible">
+    Update Basket
+</span>
+
+            <div class="inlineCloseButtonCenter textAlignCenter">
+                <a href="#Close" id="close" role="button" onclick="window.close()" class="flatBlueButtonClose flatBlueButtonGeneric" ><span id="labelOverview">Close</span></a>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
