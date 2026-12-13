@@ -1,0 +1,15 @@
+{
+  "name": "msrc-client",
+  "owner": {
+    "name": "Jason Walker"
+  },
+  "plugins": [
+    {
+      "name": "msrc-client",
+      "source": "./",
+      "description": "MSRC + Microsoft Update Catalog: CVE/KB to download URL, hashes, install command. Skill, slash commands and stdlib-only MCP server.",
+      "version": "0.1.0"
+    }
+  ],
+  "description": "msrc-client: Microsoft Security Response Center and Update Catalog lookups for AI agents"
+}

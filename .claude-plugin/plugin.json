@@ -1,0 +1,8 @@
+{
+  "name": "msrc-client",
+  "version": "0.1.0",
+  "description": "Microsoft Security Response Center (MSRC) and Microsoft Update Catalog lookups: which KB fixes a CVE, affected products, fixed builds, direct download URL, size, SHA1/SHA256, silent install command and BigFix prefetch line. Ships the msrc-client skill, four slash commands and a standard-library-only MCP server (msrc_find_fix, msrc_vulnerability, msrc_kb, msrc_search, msrc_verify_url).",
+  "author": { "name": "Jason Walker" },
+  "keywords": ["msrc", "cvrf", "csaf", "patch-tuesday", "update-catalog", "bigfix", "security-updates"],
+  "license": "MIT"
+}

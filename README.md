@@ -13,6 +13,11 @@ its direct download URL, size, SHA1/SHA256 and silent install command.
 - Usable on its own or alongside
   [bigfix-skill](https://github.com/Jwalker107/bigfix-skill) to generate Fixlets
   (`--prefetch` emits BigFix `prefetch` lines).
+- **Five shaped tools for LLM agents** (`msrc_find_fix`, `msrc_vulnerability`, `msrc_kb`,
+  `msrc_search`, `msrc_verify_url`) exposed three ways from one implementation: a
+  standard-library-only **MCP server**, a **Claude API Tool Runner** adapter, and a
+  **Claude Code plugin** (skill + slash commands + the MCP server). See
+  [Installing it for an AI agent](#installing-it-for-an-ai-agent) for the preference order.
 
 ## Install and run
 
@@ -26,6 +31,8 @@ msrc vuln CVE-2025-62215
 ```
 
 `requirements.txt` is intentionally empty; `requirements-dev.txt` holds `pytest`.
+Extras: `pip install ".[claude]"` adds the `anthropic` SDK for the Tool Runner adapter;
+`pip install .` also installs the `msrc-mcp` console script (MCP server).
 
 ## Commands
 
@@ -43,6 +50,9 @@ msrc product PATTERN          CVEs and KBs affecting matching products
 msrc csaf CVE [--vex]         CSAF advisory / VEX;  msrc csaf --path advisories/index.txt
 msrc csaf-index [--changes --since 7d] [--vex]      directory listing / change log
 msrc csaf-provider            provider-metadata.json
+msrc find-fix CVE|KB          CVE/KB -> KB(s), fixed builds, catalog package, URL, size, SHA1/SHA256,
+     --product RX --arch x64   existence check, install command, BigFix prefetch (= msrc_find_fix tool)
+msrc tool NAME [--json {...}] [--arg k=v]   call any msrc_* tool by name; --list shows schemas
 msrc downloads KB|QUERY       catalog packages: URL, SHA1, SHA256, size, install command
      --arch x64 --product-filter RX --title-filter RX --classification RX
      --verify (HEAD) --hash (download + digest) --save-dir DIR --prefetch --max N
@@ -88,7 +98,17 @@ src/msrc_client/
   verify.py                   HEAD existence/size/ETag-SHA1 checks, streaming hash
   install.py                  silent install command per package type
   output.py                   json / xml / table rendering
-  cli.py                      argparse CLI
+  cli.py                      argparse CLI (includes `find-fix` and `tool`)
+  tools.py                    the five shaped tools + their JSON schemas (single source for every adapter)
+  mcp_server.py               stdio MCP server, standard library only (`msrc-mcp`)
+  claude_tools.py             @beta_tool adapter for the Claude API Tool Runner (extra: [claude])
+scripts/
+  msrc-mcp.py                 MCP server launcher that needs no install
+  msrc-cmd.py                 helper behind the slash commands (free-form words -> one msrc_* tool call)
+commands/*.md                 Claude Code slash commands: /msrc-fix /msrc-cve /msrc-kb /msrc-recent
+skills/msrc-client/SKILL.md   plugin copy of SKILL.md (kept identical; a test enforces it)
+.claude-plugin/plugin.json    plugin manifest; marketplace.json lets this repo be its own marketplace
+.mcp.json                     plugin-scoped MCP server registration
 reference/
   msrc-cvrf-api.md            endpoints, key formats, OData support matrix, sources
   cvrf-json.md                CVRF JSON field map and integer enumerations
@@ -146,12 +166,140 @@ and [CSAF 2.0](https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html).
    smoke test with the examples in this README.
 6. Bump `version` in `pyproject.toml`, `src/msrc_client/__init__.py` and `SKILL.md`.
 
-## Installing the skill for an AI agent
+## Installing it for an AI agent
 
-The CLI works from any checkout. For an agent to *discover* the skill, its `SKILL.md`
-has to be somewhere the agent looks. There are two ways; use either or both.
+One code path, several front doors. Pick by host; the table is ordered by preference.
 
-### Option A: project-level, via `AGENTS.md` (or `CLAUDE.md`)
+### Preference order
+
+| # | Install as | Works in | Speed per question | Token usage | Compatibility |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Claude Code plugin** (skill + 4 slash commands + MCP server) | Claude Code | Fastest: one tool call per question; the server process stays warm and shares the disk cache | Lowest: 5 tool definitions (~5.7 KB, ~1.5k tokens, loaded once per session) + 1-6 KB per result | Claude Code only (marketplace, `.mcp.json`, `commands/`); the skill folder inside it is also a plain Agent Skill |
+| 2 | **MCP server** on its own | Any MCP host: Claude Code, Claude Desktop, Codex CLI, Cursor, Windsurf, VS Code, LM Studio, custom clients | Same as 1 | Same as 1 (no SKILL.md unless you add it) | Widest for tool calling; needs only `python` 3.10+ on PATH, no pip |
+| 3 | **Claude API Tool Runner** adapter | Your own Python application calling the Claude API | One model turn per tool call; latency is your loop's | Same tool definitions and results as 1; plus your system prompt | Claude models only; `pip install "msrc-client[claude]"` and Claude API credentials |
+| 4 | **Skill + CLI** (project `AGENTS.md` or `~/.claude/skills`) | Any agent that reads `SKILL.md` and can run a shell (Claude Code, Codex, Cursor, Copilot agents, …) | Each command is a fresh process (~0.3 s start + network); 2-4 commands per question unless the agent uses `find-fix` | SKILL.md (~2k tokens) on trigger + CLI JSON: 5-6x larger than tool output for `vuln`/`kb` (30 KB vs 4.7 KB; 24 KB vs 5.5 KB measured), equal when the agent runs `find-fix`/`tool` | Broadest: no MCP support needed, no plugin system needed |
+| 5 | **CLI / Python library** | People, scripts, CI | n/a | n/a | Anything with Python 3.10+ |
+
+Sizes were measured on 2026-12-13 against cached responses for CVE-2025-62215 / KB5068861;
+a raw `cvrf 2026-Dec` is 38 MB, which is why the tools never return whole documents.
+Install more than one when it helps: the plugin already contains 1, 2 and 4; adding 3 is
+for applications, not for interactive agents. If you install the plugin, remove any
+user-level `~/.claude/skills/msrc-*` link so the skill is not listed twice.
+
+### 1. Claude Code plugin
+
+From the parent repository's local marketplace (`.claude-plugin/marketplace.json` in
+`repository_sites` lists `msrc-client`):
+
+```text
+/plugin marketplace add c:\github\repository_sites     # once; skip if "repository-sites" is already registered
+/plugin install msrc-client@repository-sites
+```
+
+Or straight from this directory, which is its own single-plugin marketplace:
+
+```text
+/plugin marketplace add c:\path\to\msrc-client
+/plugin install msrc-client@msrc-client
+```
+
+Restart the session. You get:
+
+- the `msrc-client` skill (same `SKILL.md` as the repository root);
+- `/msrc-fix <CVE|KB> [product regex]`, `/msrc-cve <CVE>`, `/msrc-kb <KB>`,
+  `/msrc-recent [exploited] [Critical] [product] [since 30d]`;
+- the `msrc` MCP server with the five `msrc_*` tools (`.mcp.json` starts
+  `python ${CLAUDE_PLUGIN_ROOT}/scripts/msrc-mcp.py`; `python` must be 3.10+ on PATH).
+
+Use it by asking normally ("what fixes CVE-2025-62215 on Windows 11 24H2?") or with a
+slash command. Check with `/mcp` (server `msrc` connected) and `/plugin` (installed list).
+Update with `/plugin update msrc-client@repository-sites` after pulling the repository.
+
+### 2. MCP server (any host)
+
+The server is `scripts/msrc-mcp.py` (or `msrc-mcp` after `pip install .`), stdio
+transport, standard library only. Options: `--cache-dir DIR`, `--no-cache`,
+`--timeout S`, `--retries N`, `-v`.
+
+Claude Code without the plugin:
+
+```bash
+claude mcp add msrc -- python "C:/path/to/msrc-client/scripts/msrc-mcp.py"
+# add --scope project to write it into the repository's .mcp.json instead of your user config
+```
+
+Claude Desktop, Cursor, Windsurf, VS Code and most other hosts take the same JSON shape
+(file location differs per host; see the host's MCP documentation):
+
+```json
+{
+  "mcpServers": {
+    "msrc": {
+      "command": "python",
+      "args": ["C:/path/to/msrc-client/scripts/msrc-mcp.py"]
+    }
+  }
+}
+```
+
+Codex CLI (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.msrc]
+command = "python"
+args = ["C:/path/to/msrc-client/scripts/msrc-mcp.py"]
+```
+
+Smoke test from a shell (three JSON-RPC lines in, three out):
+
+```bash
+printf '%s\n' \
+ '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"0"}}}' \
+ '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+ '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+ '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"msrc_search","arguments":{"exploited":true,"limit":5}}}' \
+ | python scripts/msrc-mcp.py
+```
+
+Tool results come back as compact JSON text plus `structuredContent`. Protocol surface:
+`initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`
+(`resources/list` and `prompts/list` answer empty). Logging goes to stderr only.
+
+### 3. Claude API Tool Runner (your own application)
+
+```bash
+pip install "msrc-client[claude]"
+ant auth login      # or set ANTHROPIC_API_KEY
+```
+
+```python
+import anthropic
+from msrc_client.claude_tools import TOOLS, SYSTEM_PROMPT, ask
+
+# one-liner
+print(ask("What fixes CVE-2025-62215 on Windows 11 24H2 x64? Give me the URL and SHA256."))
+
+# or inside your own runner
+client = anthropic.Anthropic()
+runner = client.beta.messages.tool_runner(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    system=SYSTEM_PROMPT,
+    output_config={"effort": "high"},
+    tools=TOOLS,
+    messages=[{"role": "user", "content": "Which December 2026 CVEs are exploited and affect Windows Server 2025?"}],
+)
+final = runner.until_done()
+print("".join(b.text for b in final.content if b.type == "text"))
+```
+
+`TOOLS` are `@beta_tool` functions whose signatures and docstrings generate the schemas;
+they call the same `msrc_client.tools` code as the MCP server, so results are identical.
+`msrc_client.claude_tools.configure(cache_dir=..., no_cache=...)` sets the shared HTTP
+client. The adapter was import-tested with `anthropic` 2.20.0; a live Tool Runner run
+needs credentials and was not part of this repository's tests.
+
+### 4a. Skill, project-level, via `AGENTS.md` (or `CLAUDE.md`)
 
 Add the repository to the project and point the project instructions at it. Agents that
 read `AGENTS.md` (Claude Code, Codex, Cursor and others) will then load `SKILL.md` when a
@@ -174,7 +322,7 @@ Then add a row to the Skills table in the parent `AGENTS.md`:
 If the parent repository has a `CLAUDE.md` that only contains `@AGENTS.md`, nothing else
 is needed. Commit the submodule pointer and the `AGENTS.md` change together.
 
-### Option B: user-level, via `~/.agents/skills` and `~/.claude/skills`
+### 4b. Skill, user-level, via `~/.agents/skills` and `~/.claude/skills`
 
 Personal skills are available in every project when they sit under the user's skills
 directories. The convention used here is to keep one copy in `~/.agents/skills/<name>`
@@ -217,7 +365,29 @@ Notes:
   only, not the target) or `rm ~/.claude/skills/msrc-client`.
 
 Either way, the tool itself needs only `python <path>/msrc.py`; no install step is
-required for the agent to run it.
+required for the agent to run it. In this mode the agent should prefer
+`msrc find-fix` and `msrc tool <name>` (tool-shaped output) over `vuln` + `downloads`.
+
+### 5. CLI only
+
+`python msrc.py <command>` or `pip install .` for the `msrc` entry point; see
+[Commands](#commands). The `msrc tool` subcommand gives scripts the same compact JSON the
+agents receive.
+
+### How the surfaces relate
+
+```text
+src/msrc_client/tools.py        MsrcTools.{find_fix,vulnerability,kb,search,verify_url} + TOOL_SPECS
+        |                 \                       \
+  mcp_server.py        claude_tools.py        cli.py  (find-fix, tool)
+  (stdio JSON-RPC)     (@beta_tool)           |
+        |                     |            commands/*.md (slash commands run the CLI)
+  plugin .mcp.json      your app             plugin skills/msrc-client/SKILL.md
+```
+
+Changing a tool's arguments means editing `TOOL_SPECS` in `tools.py` and the matching
+`@beta_tool` signature in `claude_tools.py`; `tests/test_tools_and_mcp.py` checks the
+names and schema keys stay aligned.
 
 ## Known gaps and assumptions
 

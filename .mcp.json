@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "msrc": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/msrc-mcp.py"]
+    }
+  }
+}

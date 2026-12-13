@@ -15,6 +15,24 @@ from memory. Run the `msrc` CLI (JSON by default), read the result, then report.
 invent a KB, hash, URL or build number: everything you state must come from a command
 output. Say which command produced it.
 
+## Use the tools when the host offers them
+
+When the `msrc_*` tools are available (the msrc-client plugin or its MCP server is
+installed, or your application registered them through the Claude API adapter), call
+them instead of the CLI: one call returns a compact, already-shaped answer.
+
+| Question | Tool |
+| --- | --- |
+| Which update fixes this CVE/KB, where is the package, hashes, install command | `msrc_find_fix(cve_or_kb, product?, arch?)` |
+| Everything about one CVE | `msrc_vulnerability(cve, detail?)` |
+| What does this KB fix / supersede / require | `msrc_kb(kb, document?)` |
+| What was released, what is exploited, what affects product X | `msrc_search(document? | since?, severity?, exploited?, product?, ...)` |
+| Does this URL exist, does the hash match | `msrc_verify_url(url, expect_sha1?)` |
+
+The same five tools are reachable from the CLI as `msrc find-fix ...` and
+`msrc tool <name> --arg k=v`; the sections below cover the CLI. Slash commands
+`/msrc-fix`, `/msrc-cve`, `/msrc-kb`, `/msrc-recent` wrap them in Claude Code.
+
 ## Run it
 
 From this directory, with any Python 3.10+ (no packages needed):
@@ -40,6 +58,7 @@ the result yourself; use JSON when you will quote fields.
 | All KBs for a product this month | `msrc kbs --id 2026-Dec --product "Windows 11 Version 24H2"` |
 | Product names / IDs / CPEs | `msrc products "SQL Server" --id 2026-Dec` |
 | CVEs and KBs for a product | `msrc product "Windows Server 2022$" --id 2026-Dec` |
+| CVE or KB straight to package, hashes, install command, prefetch line | `msrc find-fix CVE-2025-62215 --product "Windows 11 Version 24H2"` (one command; same output as the `msrc_find_fix` tool) |
 | Download package, hashes, install command | `msrc downloads KB5068861 --arch x64 --title-filter "Windows 11 Version 24H2" --verify` (or `msrc kb KB5068861 --downloads ...`) |
 | Does this URL exist? Is the hash right? | `msrc verify <url> --expect-sha1 <hex>` (`--hash` downloads and computes SHA1/SHA256) |
 | Silent install switch for a file | `msrc install-command <file.msu> --title "<catalog title>"` |
@@ -50,6 +69,10 @@ Document IDs look like `2025-Nov`. `--id` also accepts a CVE or a year and resol
 
 ## Workflow: from CVE or KB to a deployable package
 
+0. **Shortcut.** `msrc find-fix <CVE|KB> --product "<product line>"` does steps 1-3 in one
+   call and returns `kbs[].packages[].files[]` with `url`, `size`, `sha1`, `sha256`, `exists`,
+   `bigfix_prefetch` and `install.command`. Use the steps below when you need to choose
+   between product lines first or the shortcut returns nothing.
 1. **Identify the fix.** `msrc vuln CVE-...` or `msrc kb KB...`. Read `kb_articles[]` /
    `products`, `fixed_builds`, `restart_required`, `supersedence`, `subtype`
    (`Security Update` vs `Security Hotpatch Update` vs `Monthly Rollup` vs `Security Only`).
@@ -96,7 +119,10 @@ bigfix-skill's `SKILL.md` for the authoring rules; this skill only supplies fact
 ## Files
 
 - `msrc.py` entry point; `src/msrc_client/` package (`api`, `cvrf`, `catalog`, `verify`,
-  `install`, `output`, `cli`, `http`).
+  `install`, `output`, `cli`, `http`; `tools` holds the five shaped tools, `mcp_server` and
+  `claude_tools` expose them to MCP hosts and the Claude API).
+- `scripts/msrc-mcp.py` MCP server launcher; `commands/` slash commands; `.mcp.json` and
+  `.claude-plugin/` make the directory a Claude Code plugin.
 - `reference/msrc-cvrf-api.md` endpoints and the OData support matrix;
   `reference/cvrf-json.md` field map and enum codes; `reference/csaf.md`;
   `reference/update-catalog.md` scraping contract; `reference/install-commands.md`;

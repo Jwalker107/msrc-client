@@ -24,6 +24,7 @@ from .cvrf import CvrfDocument, Vulnerability, normalize_kb
 from .http import DiskCache, HttpClient, HttpError, default_cache_dir
 from .install import install_command
 from .output import FORMATS, render, write_output
+from .tools import TOOL_SPECS, MsrcTools, call_tool
 from .verify import hash_url, head_check, verify_file_entry
 
 log = logging.getLogger("msrc_client.cli")
@@ -46,6 +47,12 @@ class Context:
                            api_key=args.api_key or os.environ.get("MSRC_API_KEY"))
         self.catalog = UpdateCatalog(self.http, base_url=args.catalog_base_url)
         self._docs: dict[str, CvrfDocument] = {}
+
+    def tools(self) -> MsrcTools:
+        """The shaped tool layer (same code the MCP server and Claude adapter use)."""
+        t = MsrcTools(self.api, self.catalog, self.http)
+        t._docs = self._docs
+        return t
 
     def document(self, doc_id: str) -> CvrfDocument:
         if doc_id not in self._docs:
@@ -357,6 +364,46 @@ def cmd_downloads(ctx: Context, a: argparse.Namespace) -> None:
         ctx.emit({"query": query, "results": len(entries), "updates": entries}, root="downloads")
 
 
+def cmd_find_fix(ctx: Context, a: argparse.Namespace) -> None:
+    """CVE/KB -> KB -> catalog package with URL, hashes, install command (the msrc_find_fix tool)."""
+    result = ctx.tools().find_fix(a.query, product=a.product, arch=(a.arch or None), verify=not a.no_verify,
+                                  document=a.id, max_packages=a.max_packages, max_kbs=a.max_kbs,
+                                  include_prefetch=not a.no_prefetch)
+    if a.format == "table":
+        rows = []
+        for kb in result.get("kbs", []):
+            for pkg in kb.get("packages", []):
+                for f in pkg.get("files", []):
+                    rows.append({"kb": kb["kb"], "file_name": f["file_name"], "size": f.get("size"), "sha1": f.get("sha1"),
+                                 "exists": f.get("exists"), "install": (pkg.get("install") or {}).get("command"), "url": f["url"]})
+        ctx.emit(rows, root="find_fix", columns=["kb", "file_name", "size", "sha1", "exists", "install", "url"])
+    else:
+        ctx.emit(result, root="find_fix")
+
+
+def cmd_tool(ctx: Context, a: argparse.Namespace) -> None:
+    """Invoke one of the msrc_* tools by name with JSON arguments; prints the tool's compact result."""
+    import json as _json
+    if a.list:
+        ctx.emit([{"name": t.name, "description": t.description, "input_schema": t.input_schema} for t in TOOL_SPECS], root="tools",
+                 columns=["name", "description"])
+        return
+    if not a.name:
+        raise SystemExit("tool name required (or --list)")
+    args: dict[str, Any] = {}
+    if a.json:
+        args.update(_json.loads(a.json))
+    for kv in a.arg or []:
+        if "=" not in kv:
+            raise SystemExit(f"--arg expects key=value, got {kv!r}")
+        k, v = kv.split("=", 1)
+        try:
+            args[k] = _json.loads(v)
+        except ValueError:
+            args[k] = v
+    ctx.emit(call_tool(ctx.tools(), a.name, args), root=a.name)
+
+
 def cmd_catalog(ctx: Context, a: argparse.Namespace) -> None:
     if a.catalog_cmd == "search":
         if a.all:
@@ -614,6 +661,26 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("query", help="KB number (KB5068861) or free-text catalog query")
     _add_catalog_filters(s)
     s.set_defaults(func=cmd_downloads)
+
+    s = sub.add_parser("find-fix", help="CVE or KB -> KB, fixed builds, catalog package, URL, size, SHA1/SHA256, install command")
+    _global_options(s, suppress=True)
+    s.add_argument("query", help="CVE-2025-62215 or KB5068861")
+    s.add_argument("--product", metavar="REGEX", help="MSRC product name to pick, e.g. 'Windows 11 Version 24H2'")
+    s.add_argument("--arch", default="x64", help="x64 (default), arm64, x86, or '' for all")
+    s.add_argument("--id", metavar="DOC", help="document ID or year to search instead of auto-resolving")
+    s.add_argument("--no-verify", action="store_true", help="skip the HEAD existence/size check per file")
+    s.add_argument("--no-prefetch", action="store_true", help="omit the BigFix prefetch line")
+    s.add_argument("--max-packages", type=int, default=5)
+    s.add_argument("--max-kbs", type=int, default=3)
+    s.set_defaults(func=cmd_find_fix)
+
+    s = sub.add_parser("tool", help="call an msrc_* tool by name (what the MCP server / Claude adapter expose)")
+    _global_options(s, suppress=True)
+    s.add_argument("name", nargs="?", help="msrc_find_fix | msrc_vulnerability | msrc_kb | msrc_search | msrc_verify_url")
+    s.add_argument("--json", metavar="OBJECT", help="arguments as a JSON object")
+    s.add_argument("--arg", action="append", metavar="KEY=VALUE", help="single argument (value parsed as JSON when possible)")
+    s.add_argument("--list", action="store_true", help="list tools with their schemas")
+    s.set_defaults(func=cmd_tool)
 
     s = sub.add_parser("catalog", help="raw Update Catalog operations")
     _global_options(s, suppress=True)

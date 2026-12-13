@@ -22,9 +22,13 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Claude API Tool Runner adapter (src/msrc_client/claude_tools.py); the CLI, skill,
+# plugin and MCP server never need it.
+claude = ["anthropic>=1"]
 
 [project.scripts]
 msrc = "msrc_client.cli:main"
+msrc-mcp = "msrc_client.mcp_server:main"
 
 [project.urls]
 "MSRC CVRF API (Swagger UI)" = "https://api.msrc.microsoft.com/cvrf/v3.0/swagger/index.html"
