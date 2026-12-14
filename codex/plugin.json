@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "msrc-client",
+  "version": "0.1.0",
+  "description": "Look up Microsoft CVEs, fixes, KBs, and update packages.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MSRC Client",
+        "shortDescription": "Microsoft patch lookups"
+      }
+    }
+  }
+}

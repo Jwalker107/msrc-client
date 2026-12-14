@@ -186,6 +186,39 @@ Install more than one when it helps: the plugin already contains 1, 2 and 4; add
 for applications, not for interactive agents. If you install the plugin, remove any
 user-level `~/.claude/skills/msrc-*` link so the skill is not listed twice.
 
+### Codex plugin
+
+Install once in your Codex user profile to use it from any local project. From the
+`msrc-client` checkout in PowerShell, run:
+
+```powershell
+python scripts/build-codex-plugin.py
+codex plugin marketplace add (Resolve-Path ./build/codex).Path
+codex plugin add msrc-client@msrc-local
+```
+
+Start a new Codex session. In the desktop app, reopen it to refresh the Plugins
+directory, then select **MSRC Client** from **msrc-local** if it needs enabling.
+Python 3.10+ must be on the PATH that Codex sees. Build and install need no pip
+dependencies or API keys. Live lookups need access to Microsoft's endpoints.
+
+Try asking “Which KB fixes CVE-2025-62215 on Windows 11 24H2 x64?” or select
+the plugin's skill in the composer. In the CLI, use `/mcp` to check for the
+`msrc` server. If you previously configured a standalone MSRC server for Codex,
+disable that entry to avoid duplicate tools.
+
+For short, fast answers, include the product, architecture and advisory month
+when you know them. Ask for the specific fields you need. The bundled skill
+routes most requests to one compact tool call. Lookups within the session reuse
+loaded advisory documents, and the existing HTTP cache is shared across local
+entry points. Full advisory detail and package hashing are available on request.
+
+The build copies the existing Python source and stdio launcher into a
+self-contained marketplace under `build/codex`. Edit the shared source under
+`src/msrc_client/` and the Codex manifest and skill under `codex/`. After a
+change, rerun the build and `codex plugin add msrc-client@msrc-local`, then start
+a new session. Register the marketplace again if you move the checkout.
+
 ### 1. Claude Code plugin
 
 From the parent repository's local marketplace (`.claude-plugin/marketplace.json` in

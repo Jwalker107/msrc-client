@@ -1,0 +1,10 @@
+{
+  "name": "msrc-local",
+  "plugins": [
+    {
+      "name": "msrc-client",
+      "source": { "source": "local", "path": "./plugins/msrc-client" },
+      "interface": { "displayName": "MSRC Client" }
+    }
+  ]
+}
