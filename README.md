@@ -217,19 +217,22 @@ The build copies the existing Python source and stdio launcher into a
 self-contained marketplace under `build/codex`. Edit the shared source under
 `src/msrc_client/` and the Codex manifest and skill under `codex/`. After a
 change, rerun the build and `codex plugin add msrc-client@msrc-local`, then start
-a new session. Register the marketplace again if you move the checkout.
+a new session. If you move the checkout, run `codex plugin marketplace remove msrc-local`
+to clear the old location, then rerun the build and registration commands
+from the moved checkout.
+
+### ChatGPT account package
+
+From the root of this checkout, run
+`python scripts/build-codex-plugin.py --profile chatgpt`.
+Upload `build/chatgpt/msrc-client.zip` with Plugin Creator to create or update a
+private ChatGPT plugin. The ZIP includes the MSRC references and can work from
+public Microsoft sources or exported lookup results. Use the Codex setup
+above for direct local MCP calls.
 
 ### 1. Claude Code plugin
 
-From the parent repository's local marketplace (`.claude-plugin/marketplace.json` in
-`repository_sites` lists `msrc-client`):
-
-```text
-/plugin marketplace add c:\github\repository_sites     # once; skip if "repository-sites" is already registered
-/plugin install msrc-client@repository-sites
-```
-
-Or straight from this directory, which is its own single-plugin marketplace:
+Register this checkout as a single-plugin marketplace.
 
 ```text
 /plugin marketplace add c:\path\to\msrc-client
@@ -246,7 +249,7 @@ Restart the session. You get:
 
 Use it by asking normally ("what fixes CVE-2025-62215 on Windows 11 24H2?") or with a
 slash command. Check with `/mcp` (server `msrc` connected) and `/plugin` (installed list).
-Update with `/plugin update msrc-client@repository-sites` after pulling the repository.
+Update with `/plugin update msrc-client@msrc-client` after pulling the repository.
 
 ### 2. MCP server (any host)
 
